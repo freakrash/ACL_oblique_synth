@@ -1,0 +1,31 @@
+# ── Patient data: NEVER commit ──────────────────────────────
+work/
+*.dcm
+*.nii
+*.nii.gz
+*.npz
+*.npy
+*.mha
+*.nrrd
+*.tfm
+*.log
+*.csv
+split.json
+
+# Local notebook copies that still contain outputs / patient IDs
+notebooks/_local_with_outputs/
+notebooks/Untitled-*.ipynb
+
+# ── Unrelated projects in this folder ───────────────────────
+pythonProjectGeorgia/
+pythonProject/
+acl_learning_and_implementing/
+
+# ── Environments / editors / OS ─────────────────────────────
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.idea/
+.DS_Store

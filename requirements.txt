@@ -1,0 +1,8 @@
+numpy
+pandas
+pydicom
+SimpleITK
+scikit-learn
+torch
+monai
+lpips
