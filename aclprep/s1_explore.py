@@ -13,6 +13,7 @@ def _slice_pos(ds):
         try: return float(ds.InstanceNumber)
         except Exception: return 0.0
 def explore():
+    assert C.DICOM_ROOT.is_dir(), f"DICOM folder not found: {C.DICOM_ROOT} (set ACL_DICOM_ROOT)"
     rows = []
     for fp in sorted(C.DICOM_ROOT.rglob(C.DICOM_GLOB)):
         if not fp.is_file(): continue

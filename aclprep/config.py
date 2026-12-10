@@ -13,11 +13,17 @@ Design (per spec):
   against the header init. Deformable is opt-in only (coarse, regularized B-spline).
   Fixed ACL-centered ROI cropped identically from SAG/COR/AX + ACL -> pix2pix pairs.
 """
+import os
 from pathlib import Path
 
 # ── Paths ─────────────────────────────────────────────────────────────────
-DICOM_ROOT = Path("/Users/freakrash/Desktop/Knee")
-WORK_ROOT  = Path("/Users/freakrash/Desktop/ACL_oblique_synth/work")
+# Raw DICOM lives outside the repository. Point ACL_DICOM_ROOT at it:
+#     export ACL_DICOM_ROOT=/path/to/knee_dicom
+# Without the variable, <repo>/data/dicom is used. All outputs go to <repo>/work.
+# Both folders are git-ignored: patient data is never committed.
+REPO_ROOT  = Path(__file__).resolve().parent.parent
+DICOM_ROOT = Path(os.environ.get("ACL_DICOM_ROOT", REPO_ROOT / "data" / "dicom"))
+WORK_ROOT  = REPO_ROOT / "work"
 
 DIR_QC     = WORK_ROOT / "00_qc"
 DIR_NIFTI  = WORK_ROOT / "01_nifti"

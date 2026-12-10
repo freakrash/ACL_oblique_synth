@@ -1,5 +1,6 @@
 # ── Patient data: NEVER commit ──────────────────────────────
 work/
+data/
 *.dcm
 *.nii
 *.nii.gz
