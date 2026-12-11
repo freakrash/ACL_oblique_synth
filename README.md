@@ -52,6 +52,15 @@ train = ACLDataset("train", patch_size=(64, 96, 96))
 val   = ACLDataset("val")
 ```
 
+## Tests
+
+```bash
+pip install pytest
+pytest
+```
+
+`tests/test_isotropic_grid.py` checks on synthetic images that the shared isotropic grid keeps the reference volume's direction, physical centre and extent, including for an oblique acquisition. The tests need no patient data.
+
 ## Proposed 3-stage registration
 `aclprep/registration.py` is a drop-in superset of `s5_register`: bone-weighted
 rigid alignment of COR/AX to SAG, header-initialised masked ACL refinement, and
